@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  min-height: 100%;
+  background-color: #09090b;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #09090b;
+  color: #fafafa;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+/* Evita lo zoom automatico di iOS Safari quando si focalizza un campo. */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Safe area per notch, home indicator e barra di stato in modalità standalone. */
+.safe-top {
+  padding-top: calc(1.5rem + env(safe-area-inset-top, 0px));
+}
+
+.safe-bottom {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-bottom-sheet {
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-bottom-form {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 640px) {
+  .safe-bottom-sheet {
+    padding-bottom: 1.5rem;
+  }
+}
+
+.safe-fab {
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-fab-spacing {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
